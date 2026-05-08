@@ -59,6 +59,7 @@
             txtStudentId.Name = "txtStudentId";
             txtStudentId.Size = new Size(320, 27);
             txtStudentId.TabIndex = 1;
+            txtStudentId.TextChanged += txtStudentId_TextChanged;
             // 
             // label2
             // 
@@ -125,6 +126,7 @@
             cmbProgramme.Name = "cmbProgramme";
             cmbProgramme.Size = new Size(320, 28);
             cmbProgramme.TabIndex = 9;
+            cmbProgramme.SelectedIndexChanged += cmbProgramme_SelectedIndexChanged;
             // 
             // btnSaveStudent
             // 
@@ -164,6 +166,7 @@
             txtStudentOutput.ReadOnly = true;
             txtStudentOutput.Size = new Size(304, 259);
             txtStudentOutput.TabIndex = 13;
+            txtStudentOutput.TextChanged += txtStudentOutput_TextChanged;
             // 
             // FrmStudentRegistration
             // 

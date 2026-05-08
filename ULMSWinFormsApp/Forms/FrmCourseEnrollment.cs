@@ -11,6 +11,9 @@ namespace ULMSWinFormsApp.Forms
 {
     public partial class FrmCourseEnrollment : Form
     {
+        // FIX: store enrolments in memory for duplicate check
+        private static List<Enrollment> enrolments = new List<Enrollment>();
+
         public FrmCourseEnrollment()
         {
             InitializeComponent();
@@ -18,14 +21,29 @@ namespace ULMSWinFormsApp.Forms
 
         private void btnEnroll_Click(object sender, EventArgs e)
         {
-            // Intentional weak business-rule validation for testing purposes
+            string studentId = txtEnrollStudentId.Text;
+            string course = cmbCourse.Text;
+            string semester = cmbSemester.Text;
+
+            // FIX: duplicate enrolment validation
+            foreach (var eItem in enrolments)
+            {
+                if (eItem.StudentId == studentId && eItem.CourseName == course)
+                {
+                    MessageBox.Show("Student is already enrolled in this course!");
+                    return;
+                }
+            }
+
             Enrollment enrollment = new Enrollment
             {
-                StudentId = txtEnrollStudentId.Text,
+                StudentId = studentId,
                 StudentName = txtEnrollStudentName.Text,
-                CourseName = cmbCourse.Text,
-                Semester = cmbSemester.Text
+                CourseName = course,
+                Semester = semester
             };
+
+            enrolments.Add(enrollment);
 
             txtEnrollmentOutput.Text =
                 "Enrollment completed successfully!" + Environment.NewLine +
@@ -34,8 +52,8 @@ namespace ULMSWinFormsApp.Forms
                 "Course: " + enrollment.CourseName + Environment.NewLine +
                 "Semester: " + enrollment.Semester;
         }
-
-        private void btnClearEnrollment_Click(object sender, EventArgs e)
+    
+    private void btnClearEnrollment_Click(object sender, EventArgs e)
         {
             txtEnrollStudentId.Clear();
             txtEnrollStudentName.Clear();
@@ -43,14 +61,12 @@ namespace ULMSWinFormsApp.Forms
             cmbSemester.SelectedIndex = -1;
             txtEnrollmentOutput.Clear();
             txtEnrollStudentId.Focus();
-        }
 
+         }
         private void btnBackEnrollment_Click(object sender, EventArgs e)
         {
             this.Close();
         }
-
-
-
     }
 }
+    

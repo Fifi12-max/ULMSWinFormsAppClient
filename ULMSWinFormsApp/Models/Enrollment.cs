@@ -1,6 +1,6 @@
 ﻿namespace ULMSWinFormsApp.Models
 {
-    public class Enrollment
+    public class Enrollment 
     {
         public string StudentId { get; set; }
         public string StudentName { get; set; }

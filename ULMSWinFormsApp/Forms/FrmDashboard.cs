@@ -32,7 +32,7 @@ namespace ULMSWinFormsApp.Forms
 
         private void btnCourseEnrollment_Click(object sender, EventArgs e)
         {
-            FrmCourseEnrollment enrollmentForm = new FrmCourseEnrollment();
+            FrmCourseEnrollment enrollmentForm = new FrmCourseEnrollment(); 
             enrollmentForm.ShowDialog();
         }
 

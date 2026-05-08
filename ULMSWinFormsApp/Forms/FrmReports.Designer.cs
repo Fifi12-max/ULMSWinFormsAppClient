@@ -74,6 +74,7 @@
             cmbReportType.Name = "cmbReportType";
             cmbReportType.Size = new Size(151, 28);
             cmbReportType.TabIndex = 3;
+            cmbReportType.SelectedIndexChanged += cmbReportType_SelectedIndexChanged;
             // 
             // txtReportStudentId
             // 
@@ -121,6 +122,7 @@
             txtReportOutput.ScrollBars = ScrollBars.Vertical;
             txtReportOutput.Size = new Size(477, 234);
             txtReportOutput.TabIndex = 8;
+            txtReportOutput.TextChanged += txtReportOutput_TextChanged;
             // 
             // FrmReports
             // 

@@ -162,6 +162,7 @@
             txtMarksOutput.ReadOnly = true;
             txtMarksOutput.Size = new Size(339, 212);
             txtMarksOutput.TabIndex = 13;
+            txtMarksOutput.TextChanged += txtMarksOutput_TextChanged;
             // 
             // FrmMarksCapture
             // 

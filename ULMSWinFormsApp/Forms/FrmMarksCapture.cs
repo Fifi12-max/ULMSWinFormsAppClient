@@ -18,26 +18,40 @@ namespace ULMSWinFormsApp.Forms
 
         private void btnCalculateResults_Click(object sender, EventArgs e)
         {
-            // Intentional weak validation and faulty average logic for testing purposes
+
             MarkRecord record = new MarkRecord();
 
             record.StudentId = txtMarkStudentId.Text;
             record.StudentName = txtMarkStudentName.Text;
-            record.Subject1 = Convert.ToDouble(txtSubject1.Text);
-            record.Subject2 = Convert.ToDouble(txtSubject2.Text);
-            record.Subject3 = Convert.ToDouble(txtSubject3.Text);
-
-            // Intentional faulty calculation
-            record.Average = record.Subject1 + record.Subject2 + record.Subject3 / 3;
-
-            if (record.Average >= 50)
+            
+            if (!double.TryParse(txtSubject1.Text, out double s1) ||
+                !double.TryParse(txtSubject2.Text, out double s2) ||
+                !double.TryParse(txtSubject3.Text, out double s3))
             {
-                record.ResultStatus = "PASS";
+                MessageBox.Show("Please enter valid numeric marks.");
+                return;
             }
-            else
+
+          
+            if ( s1 > 100  || s2 > 100  || s3 > 100)
             {
-                record.ResultStatus = "FAIL";
+                MessageBox.Show("Marks must be between 0 and 100.");
+                return;
             }
+            if (s1 < 0 || s2 < 0 || s3 < 0) 
+            {
+                MessageBox.Show("Marks must be greater than 0.");
+                return;
+            }
+
+            record.Subject1 = s1;
+            record.Subject2 = s2;
+            record.Subject3 = s3;
+
+           
+            record.Average = Math.Round (record.Subject1 + record.Subject2 + record.Subject3) / 3;
+
+            record.ResultStatus = record.Average >= 50 ? "PASS" : "FAIL";
 
             txtMarksOutput.Text =
                 "Marks processed successfully!" + Environment.NewLine +
@@ -66,6 +80,9 @@ namespace ULMSWinFormsApp.Forms
             this.Close();
         }
 
+        private void txtMarksOutput_TextChanged(object sender, EventArgs e)
+        {
 
+        }
     }
 }

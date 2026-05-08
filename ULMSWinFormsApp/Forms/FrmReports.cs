@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Text;
+using System.Threading;
 using System.Windows.Forms;
 
 namespace ULMSWinFormsApp.Forms
@@ -17,12 +18,11 @@ namespace ULMSWinFormsApp.Forms
 
         private void btnGenerateReport_Click(object sender, EventArgs e)
         {
-            // Intentional weak validation and slow processing for testing purposes
+
             string reportType = cmbReportType.Text;
             string studentId = txtReportStudentId.Text;
 
-            // Intentional poor performance simulation
-            Thread.Sleep(4000);
+            Thread.Sleep(2000); // FIX: reduced unrealistic delay
 
             StringBuilder report = new StringBuilder();
 
@@ -32,7 +32,12 @@ namespace ULMSWinFormsApp.Forms
             report.AppendLine("Generated On: " + DateTime.Now);
             report.AppendLine();
 
-            if (reportType == "Student Summary Report")
+            // FIX: proper validation
+            if (string.IsNullOrEmpty(reportType))
+            {
+                report.AppendLine("No report type selected.");
+            }
+            else if (reportType == "Student Summary Report")
             {
                 report.AppendLine("Student Name: John Doe");
                 report.AppendLine("Programme: Software Engineering");
@@ -40,26 +45,28 @@ namespace ULMSWinFormsApp.Forms
             }
             else if (reportType == "Marks Report")
             {
-                report.AppendLine("Subject 1: 78");
-                report.AppendLine("Subject 2: 65");
-                report.AppendLine("Subject 3: 80");
-                report.AppendLine("Average: 169");
+                double s1 = 78, s2 = 65, s3 = 80;
+
+                report.AppendLine("Subject 1: " + s1);
+                report.AppendLine("Subject 2: " + s2);
+                report.AppendLine("Subject 3: " + s3);
+                report.AppendLine("Average: " + Math.Round((s1 + s2 + s3) / 3)); // FIXED
             }
             else if (reportType == "Enrollment Report")
             {
                 report.AppendLine("Course 1: Programming 1");
                 report.AppendLine("Course 2: Database Systems");
                 report.AppendLine("Semester: Semester 1");
+
             }
-            else
-            {
-                report.AppendLine("No report type selected.");
-            }
+
 
             txtReportOutput.Text = report.ToString();
         }
+    
 
-        private void btnClearReport_Click(object sender, EventArgs e)
+
+private void btnClearReport_Click(object sender, EventArgs e)
         {
             cmbReportType.SelectedIndex = -1;
             txtReportStudentId.Clear();
@@ -72,8 +79,14 @@ namespace ULMSWinFormsApp.Forms
             this.Close();
         }
 
+        private void cmbReportType_SelectedIndexChanged(object sender, EventArgs e)
+        {
 
+        }
 
+        private void txtReportOutput_TextChanged(object sender, EventArgs e)
+        {
 
+        }
     }
 }

@@ -20,6 +20,8 @@
             base.Dispose(disposing);
         }
 
+       
+
         #region Windows Form Designer generated code
 
         /// <summary>
@@ -60,6 +62,7 @@
             txtUsername.Name = "txtUsername";
             txtUsername.Size = new Size(215, 27);
             txtUsername.TabIndex = 2;
+            txtUsername.TextChanged += txtUsername_TextChanged;
             // 
             // txtPassword
             // 
@@ -77,7 +80,7 @@
             btnLogin.TabIndex = 4;
             btnLogin.Text = "Login";
             btnLogin.UseVisualStyleBackColor = true;
-            btnLogin.Click += this.btnLogin_Click;
+            btnLogin.Click += btnLogin_Click;
             // 
             // btnClear
             // 
@@ -87,7 +90,8 @@
             btnClear.TabIndex = 5;
             btnClear.Text = "Clear";
             btnClear.UseVisualStyleBackColor = true;
-            // 
+            btnClear.Click += btnClear_Click_1;
+            //    
             // FrmLogin
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -115,3 +119,4 @@
         private Button btnClear;
     }
 }
+ 

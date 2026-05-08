@@ -55,5 +55,19 @@ namespace ULMSWinFormsApp.Forms
             this.Close();
         }
 
+        private void txtStudentId_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtStudentOutput_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cmbProgramme_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }
